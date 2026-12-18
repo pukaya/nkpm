@@ -168,21 +168,51 @@ input.from{background:#1f3148;border-color:#4f78a8}
 select{padding:4px 9px}
 
 /* ── 올리기 화면 ── */
-#upload{gap:14px;padding:14px 22px}
-.up-l,.up-r{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-height:0}
-.up-l h2,.up-r h2{margin:0;font-size:19px}
+#upload{gap:18px;padding:14px 20px}
 .drop{flex:1;min-height:150px;border:2px dashed #4d6078;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#1a222e;text-align:center;padding:12px}
 .drop:hover{border-color:var(--nae);background:#1d2a33}
 .drop svg{width:40px;height:40px;stroke:var(--nae)}
 .drop b{font-size:17px}
 .drop small{font-size:14px;color:var(--sub)}
-.howto{background:#2a2a22;border:1px solid #5c5636;border-radius:10px;padding:10px 13px;font-size:14px;line-height:1.6}
-.howto b{color:#e8cf86}
-.howto ol{margin:4px 0 0;padding-left:20px}
-.found{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;overflow-y:auto;min-height:0}
-.found li{display:flex;gap:10px;background:var(--panel2);border-radius:8px;padding:6px 11px;font-size:14.5px}
-.found li b{width:84px;flex:0 0 84px;color:var(--nae)}
-.found li span{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-l{flex:0 0 260px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.up-l .drop{flex:0 0 auto;min-height:140px}
+.upfile,.upcount{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.upfile b{display:block;font-size:15px;word-break:break-all;line-height:1.4}.upfile small{color:var(--dim);font-size:13px}
+.upcount{font-size:18px;font-weight:700}.upcount big{font-size:46px;color:var(--nae);margin:0 6px;vertical-align:-6px}
+.upcount div{display:flex;justify-content:space-between;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.upcount .warn{color:var(--pum)}
+.up-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.upstate{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;font-size:15px;line-height:1.7;color:var(--sub)}
+.upstate b{color:var(--text);font-size:16px}.upstate b.bad{color:#f08a8a}
+.upprog{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-top:10px;width:min(420px,100%)}
+.upprog i{display:block;height:100%;width:40%;background:var(--nae);border-radius:4px;animation:upmove 1s linear infinite}
+@keyframes upmove{from{margin-left:-40%}to{margin-left:100%}}
+#upPick{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.uph{display:flex;align-items:center;margin:0;font-size:17px}.uph small{margin-left:auto;font-size:13px;font-weight:400;color:var(--sub)}
+.deck{display:flex;gap:12px}
+.tile{flex:1;min-width:0;max-width:340px;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:7px 10px 5px;cursor:pointer;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit}
+.tile:hover{border-color:#5d7290}
+.tile.chosen{border-color:var(--nae);background:#22323d}
+.tile .th{font-size:13.5px;color:var(--sub);display:flex;gap:8px;align-items:center;height:22px;white-space:nowrap}
+.tile .th b{background:var(--nae);color:#0f2a2b;border-radius:4px;padding:1px 7px;font-size:12.5px}
+.tile .tp{height:clamp(140px,calc(100vh - 470px),330px);aspect-ratio:210/297;background:#fff;box-shadow:0 3px 8px #0009;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px}
+.tile .tp svg{width:100%;height:100%;display:block}
+.tile .tn{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile .tr{font-size:12.5px;color:var(--pum);height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile.bad .tp,.tile.bad .tn{opacity:.5}
+.uplist{flex:1;min-height:96px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;scrollbar-color:var(--line) var(--panel)}
+.uplist table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.uplist th{position:sticky;top:0;background:var(--panel2);text-align:left;padding:6px 12px;color:var(--sub);font-weight:400}
+.uplist th:nth-child(1){width:58px}.uplist th:nth-child(3){width:150px}.uplist th:nth-child(4){width:270px}
+.uplist td{padding:6px 12px;border-bottom:1px solid var(--panel2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uplist tr{cursor:pointer}.uplist tbody tr:hover td{background:#243141}
+.uplist tr.sel td{background:#22323d;font-weight:700}.uplist tr.sel td:first-child{box-shadow:inset 3px 0 var(--nae)}
+.uplist tr.bad td:not(:last-child){opacity:.5}
+.uplist small,.tile small{color:var(--dim);font-size:12px}
+.uplist .st-bad{color:var(--pum)}.uplist .st-auto{color:var(--nae);font-weight:700}
+.upfoot{display:flex;align-items:center;gap:10px}
+.upmsg{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px;color:var(--sub);line-height:1.45}
+.upmsg b{color:var(--nae);font-size:15px}.upmsg #upWhy{color:var(--pum)}
 .keepnote{font-size:13.5px;color:var(--sub);line-height:1.5}
 
 /* ── 저장 창 ── */
@@ -367,10 +397,9 @@ input.auto{background:#141a23;color:var(--sub)}
   <!-- 첫 화면 -->
   <section class="view on" id="home">
     <div id="first"><div class="first-box">
-      <h2>쓰시던 내결·품의서 hwpx를 먼저 올려 주세요</h2>
+      <h2>쓰시던 내결·품의서 파일(hwp·hwpx)을 먼저 올려 주세요</h2>
       <p>올린 서류의 <b style="color:var(--text)">글자만</b> 가져와 확정 양식에 채웁니다. 다음부터는 이 PC가 기억해서 고르기만 하면 됩니다.</p>
-      <div class="drop" id="drop0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>hwpx 파일을 여기에 끌어다 놓기</b><small>또는 눌러서 파일 고르기 · 내결·품의서 모두 됩니다</small></div><input type="file" id="fileIn0" accept=".hwpx" hidden>
-      <div class="howto"><b>hwp 파일이면?</b> 한글에서 파일 → 다른 이름으로 저장 → 파일 형식 <b>한글 표준 문서(*.hwpx)</b>로 저장해 주세요.</div>
+      <div class="drop" id="drop0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>hwp·hwpx 파일을 여기에 끌어다 놓기</b><small>또는 눌러서 파일 고르기 · 내결·품의서 모두 됩니다</small></div><input type="file" id="fileIn0" accept=".hwp,.hwpx" hidden>
     </div></div>
     <aside class="side">
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="서류 이름·연월 찾기"></div>
@@ -382,7 +411,7 @@ input.auto{background:#141a23;color:var(--sub)}
       <section class="col nae">
         <div class="chead"><div class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="#4fc4b4" stroke-width="2"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 13h8M8 17h6"/></svg></div><div><h2>내결</h2><p>모든 일을 승인받는 서류</p></div></div>
         <div class="acts">
-          <button class="act" data-go="upload"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span><b>내결 올리기</b><small>쓰시던 hwpx에서 글자 가져오기</small></span></button>
+          <button class="act" data-go="upload"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span><b>내결 올리기</b><small>쓰시던 hwp·hwpx에서 글자 가져오기</small></span></button>
         </div>
         <div class="lhead"><b>기억한 내결 <small style="font-weight:400;color:var(--dim)">눌러서 시작</small></b><span id="nCount"></span></div>
         <div class="list" id="naeList"></div>
@@ -390,7 +419,7 @@ input.auto{background:#141a23;color:var(--sub)}
       <section class="col pum">
         <div class="chead"><div class="sym"><svg viewBox="0 0 24 24" fill="none" stroke="#dca453" stroke-width="2"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 13h8M8 17h4"/><path d="m14 17 2 2 4-5"/></svg></div><div><h2>품의서</h2><p>돈을 지출하기 위한 서류</p></div></div>
         <div class="acts">
-          <button class="act" data-go="upload"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span><b>품의서 올리기</b><small>쓰시던 hwpx에서 글자 가져오기</small></span></button>
+          <button class="act" data-go="upload"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span><b>품의서 올리기</b><small>쓰시던 hwp·hwpx에서 글자 가져오기</small></span></button>
           <button class="act" data-go="pum-link"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 15 15 9M10 6l1.5-1.5a4 4 0 0 1 6 6L16 12M14 18l-1.5 1.5a4 4 0 0 1-6-6L8 12"/></svg><span><b>내결에 맞춰 쓰기</b><small>지출 있는 내결과 연결</small></span></button>
         </div>
         <div class="lhead"><b>기억한 품의서 <small style="font-weight:400;color:var(--dim)">눌러서 시작</small></b><span id="pCount"></span></div>
@@ -460,19 +489,22 @@ input.auto{background:#141a23;color:var(--sub)}
   <!-- 올리기 화면 -->
   <section class="view" id="upload">
     <div class="up-l">
-      <h2>내결·품의서 올리기</h2>
-      <div class="drop" id="drop"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>hwpx 파일을 여기에 끌어다 놓기</b><small>또는 눌러서 파일 고르기</small></div><input type="file" id="fileIn" accept=".hwpx" hidden>
-      <div class="howto"><b>hwp 파일이면?</b> 한글에서 먼저 바꿔 주세요.
-        <ol><li>한글에서 파일 열기</li><li>파일 → 다른 이름으로 저장</li><li>파일 형식: <b>한글 표준 문서(*.hwpx)</b> → 저장</li></ol></div>
+      <div class="drop" id="drop"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>hwp·hwpx 파일을<br>여기에 끌어다 놓기</b><small>또는 눌러서 파일 고르기</small></div><input type="file" id="fileIn" accept=".hwp,.hwpx" hidden>
+      <div class="upfile" id="upFile" style="display:none"></div>
+      <div class="upcount" id="upCount" style="display:none"></div>
     </div>
     <div class="up-r">
-      <h2>읽은 결과</h2>
-      <div class="keepnote" id="upState">아직 올린 파일이 없습니다.</div>
-      <ul class="found" id="found"></ul>
-      <p class="gline" id="upGrp" style="display:none"></p>
-      <div class="mbar" id="upBar" style="display:none;justify-content:flex-start">
-        <button class="btn main" id="upWrite">이 서류로 시작</button>
+      <div class="upstate" id="upState"></div>
+      <div id="upPick" style="display:none">
+        <h3 class="uph"><span>파일 안 서류 고르기</span><small id="deckNote"></small></h3>
+        <div class="deck" id="deck"></div>
+        <h3 class="uph" id="listH"><span>전체 목록</span><small>파일 순서 · 아래가 최신 ↓</small></h3>
+        <div class="uplist" id="upList"><table><thead><tr><th>번호</th><th>제목</th><th>날짜</th><th>상태</th></tr></thead><tbody id="upRows"></tbody></table></div>
+      </div>
+      <div class="upfoot" id="upBar" style="display:none">
+        <div class="upmsg"><b id="upSel"></b><span id="upWhy"></span><span id="upGrp"></span></div>
         <button class="btn" id="upSave">기억만 하고 처음으로</button>
+        <button class="btn main" id="upWrite">이 서류로 시작</button>
       </div>
     </div>
   </section>
@@ -913,7 +945,333 @@ async function buildLeave(hwpxBytes,D){
   return {blob:await writeZip(E,ch),xml:out};
 }
 
-return {buildLeave,fillLeave,onePage,build,read,readNae,readPum,analyze,fillNae,fillPum,trimTail,finish,sinkSign,sqMax,parts,hanAmt,kDate,won,num};
+return {readZip,getText,allText,buildLeave,fillLeave,onePage,build,read,readNae,readPum,analyze,fillNae,fillPum,trimTail,finish,sinkSign,sqMax,parts,hanAmt,kDate,won,num};
+})();
+// ───── v9: hwp(한글 5.x) 읽기 엔진 — 필요한 부분만 잘라 읽음, 그림(BinData)은 안 읽음 ─────
+const HWPR=(()=>{
+const END=0xfffffffe, FREE=0xffffffff, dec=new TextDecoder('utf-16le',{ignoreBOM:true});
+const signature='HWP Document File';
+function check(ok){if(!ok)throw Error('잘못된 문서 구조');}
+function view(b){
+ const v=new DataView(b.buffer,b.byteOffset,b.length);
+ return {u:i=>v.getUint32(i,true),w:i=>v.getUint16(i,true),i:j=>v.getInt32(j,true)};
+}
+async function compound(file,read){
+ const b=await read(0,Math.min(512,file.size));
+ if(b.length>=4&&view(b).u(0)===0x04034b50)return 'hwpx';
+ if(String.fromCharCode(...b.slice(0,17))===signature)return 'old';
+ const {u,w}=view(b);
+ check(u(0)===0xe011cfd0&&u(4)===0xe11ab1a1&&[9,12].includes(w(30))&&w(32)===6);
+ const S=2**w(30), count=Math.floor(file.size/S)-1, cutoff=u(56);
+ const valid=n=>check(n>=0&&n<count);
+ const offset=n=>(n+1)*S;
+ // Merge adjacent physical byte ranges, including adjacent mini sectors.
+ async function gather(ids,size,unit=S,loc=offset){
+   check(size<=file.size&&ids.length===Math.ceil(size/unit));
+   const out=new Uint8Array(size);
+   for(let j=0;j<ids.length;){
+     const a=loc(ids[j]), start=j*unit;
+     while(++j<ids.length&&loc(ids[j])===a+j*unit-start){}
+     out.set(await read(a,Math.min(size,j*unit)-start),start);
+   }
+   return out;
+ }
+ const fatIds=[], seen=new Set();
+ function add(n){if(n===FREE)return;valid(n);check(!seen.has(n));seen.add(n);fatIds.push(n);}
+ for(let j=76;j<512;j+=4)add(u(j));
+ let d=u(68);
+ for(let j=0;j<u(72);j++){
+   valid(d);check(!seen.has(d));seen.add(d);
+   const x=view(await read(offset(d),S));
+   for(let k=0;k<S-4;k+=4)add(x.u(k));
+   d=x.u(S-4);
+ }
+ check(fatIds.length===u(44));
+ const fat=view(await gather(fatIds,fatIds.length*S));
+ function chain(n,num,map=fat){
+   const list=[], used=new Set();
+   while(n!==END){
+     if(map===fat)valid(n);
+     check(!used.has(n)&&(num===undefined||list.length<num));
+     used.add(n);list.push(n);n=map.u(n*4);
+   }
+   check(num===undefined||num===list.length);
+   return list;
+ }
+ const dirs=chain(u(48)), data=await gather(dirs,dirs.length*S), dv=view(data);
+ function entry(id){
+   const a=id*128, len=dv.w(a+64);
+   check(len>=2&&len<=64&&!(len%2));
+   return {name:dec.decode(data.subarray(a,a+len-2)),type:data[a+66],
+     left:dv.u(a+68),right:dv.u(a+72),child:dv.u(a+76),first:dv.u(a+116),
+     size:dv.u(a+120)+(S===4096?dv.u(a+124)*2**32:0)};
+ }
+ function children(parent){
+   const todo=[parent.child], used=new Set(), result=[];
+   while(todo.length){
+     const n=todo.pop();if(n===FREE)continue;
+     check(!used.has(n));used.add(n);
+     const e=entry(n);result.push(e);todo.push(e.left,e.right);
+   }
+   return result;
+ }
+ const root=entry(0);check(root.type===5);
+ const top=children(root);
+ let mini,blocks;
+ async function stream(e){
+   check(e?.type===2&&e.size>0);
+   if(e.size>=cutoff)return gather(chain(e.first,Math.ceil(e.size/S)),e.size);
+   if(!mini){
+     mini=view(await gather(chain(u(60),u(64)),u(64)*S));
+     blocks=chain(root.first,Math.ceil(root.size/S));
+   }
+   return gather(chain(e.first,Math.ceil(e.size/64),mini),e.size,64,n=>{
+     check(n*64<root.size);return offset(blocks[Math.floor(n*64/S)])+n*64%S;
+   });
+ }
+ return {header:await stream(top.find(e=>e.name==='FileHeader')),stream,
+   sections:()=>children(top.find(e=>e.type===1&&e.name==='BodyText'))
+     .filter(e=>e.type===2&&/^Section\d+$/.test(e.name)).sort((a,b)=>+a.name.slice(7)-b.name.slice(7))};
+}
+function records(bytes,state){
+ const {u}=view(bytes), roots=[], stack=[roots];
+ for(let j=0;j<bytes.length;){
+   const h=u(j),tag=h&1023,level=h>>>10&1023;j+=4;
+   let size=h>>>20;if(size===4095){size=u(j);j+=4;}
+   check(j+size<=bytes.length&&level<stack.length);
+   const b=bytes.subarray(j,j+size), kids=[];j+=size;
+   stack.length=level+1;stack[level].push({tag,b,kids});stack.push(kids);
+   if(tag===73&&!state.page){
+     const v=view(b).u;
+     state.page='<hp:run><hp:secPr><hp:pagePr width="'+v(0)+'" height="'+v(4)+'"><hp:margin '+
+       ['left','right','top','bottom','header','footer'].map((k,i)=>k+'="'+v(8+i*4)+'"').join(' ')+
+       '/></hp:pagePr></hp:secPr></hp:run>';
+   }
+ }
+ const ps=roots.filter(r=>r.tag===66);check(ps.length);return ps;
+}
+function object({b,kids}){
+ const {u,i}=view(b), id=u(0);
+ if(id===0x67736f20)return '<hp:pic/>';
+ if(id!==0x74626c20)return '';
+ const start=kids.findIndex(r=>r.tag===77), {w}=view(kids[start].b);
+ const rows=w(4),cols=w(6),attr=u(4);
+ let xml='<hp:tbl rowCnt="'+rows+'" colCnt="'+cols+'"><hp:sz width="'+u(16)+'" height="'+u(20)+
+   '"/><hp:pos treatAsChar="'+(attr&1)+'" vertRelTo="'+(['PAPER','PAGE','PARA','PARA'][attr>>3&3])+
+   '" vertOffset="'+i(8)+'"/>', prev=-1;
+ for(let j=start+1;j<kids.length;j++){
+   const r=kids[j];if(r.tag!==72)continue;
+   const cell=view(r.b).w, n=cell(0);
+   let a=8;
+   if(cell(a)>=cols||cell(a+2)>=rows)a+=2;
+   const col=cell(a),row=cell(a+2);
+   check(col<cols&&row<rows&&r.b.length>=a+16);
+   if(row!==prev){xml+=(prev<0?'':'</hp:tr>')+'<hp:tr>';prev=row;}
+   xml+='<hp:tc><hp:cellAddr colAddr="'+col+'" rowAddr="'+row+'"/><hp:subList>';
+   for(let k=0;k<n;k++){check(kids[++j]?.tag===66);xml+=paragraph(kids[j]);}
+   xml+='</hp:subList></hp:tc>';
+ }
+ check(prev>=0);return xml+'</hp:tr></hp:tbl>';
+}
+const ext=new Set([1,2,3,11,12,14,15,16,17,18,21,22,23]);
+function paragraph({kids},page=''){
+ const ctrl=kids.filter(r=>r.tag===71);
+ let index=0,runs='',lines='',text='';
+ function flush(){if(text)runs+='<hp:run><hp:t>'+text+'</hp:t></hp:run>';text='';}
+ for(const {tag,b} of kids){
+   if(tag===67){
+     check(!(b.length%2));
+     const {w}=view(b);
+     for(let j=0;j<b.length;){
+       const c=w(j);
+       if(c>=32){
+         const a=j;while(j<b.length&&w(j)>=32)j+=2;
+         text+=dec.decode(b.subarray(a,j)).replace(/[\ufffe\uffff]/g,'�').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+         continue;
+       }
+       if(ext.has(c)){
+         const x=object(ctrl[index++]);
+         if(x){flush();runs+='<hp:run>'+x+'</hp:run>';}
+       }else if(c===9)text+='<hp:tab/>';
+       else if(c===10)text+='<hp:lineBreak/>';
+       j+=ext.has(c)||(c>=4&&c<=9)||c===19||c===20?16:2;
+       check(j<=b.length);
+     }
+   }else if(tag===69){
+     const {u,i}=view(b);
+     for(let j=0;j<b.length;j+=36){
+       check(j+36<=b.length);
+       lines+='<hp:lineseg textpos="'+u(j)+'" vertpos="'+i(j+4)+'" vertsize="'+i(j+8)+'"/>';
+     }
+   }
+ }
+ flush();
+ return '<hp:p>'+page+(runs||'<hp:run/>')+(lines?'<hp:linesegarray>'+lines+'</hp:linesegarray>':'')+'</hp:p>';
+}
+// raw deflate 풀기. 한글이 압축 끝에 꼬리표 8바이트(확인값 4 + 원래 크기 4)를 붙이는 경우가 있어
+// 통째로 풀다 오류가 나면 끝 8바이트를 떼고 다시 풀고, 풀린 크기가 꼬리표의 원래 크기와 같은지 확인한다.
+async function unz(b){
+ const stream=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+ return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function inflate(b){
+ try{return await unz(b);}catch(e){
+   check(b.length>8);
+   const out=await unz(b.subarray(0,b.length-8)), size=view(b).u(b.length-4);
+   check(out.length===size);return out;
+ }
+}
+const messages={old:'구버전 한글 문서',hwpx:'ZIP 형식 문서',pw:'암호 문서',dist:'배포용 문서',broken:'문서 형식 또는 데이터 오류'};
+const failure=code=>({ok:false,code,msg:messages[code]});
+async function open(file,onProgress){
+ try{
+   let bytesRead=0;
+   async function read(a,n){
+     check(a>=0&&a+n<=file.size);
+     const bytes=new Uint8Array(await file.slice(a,a+n).arrayBuffer());
+     check(bytes.length===n);bytesRead+=n;onProgress?.(bytesRead,file.size);return bytes;
+   }
+   const doc=await compound(file,read);
+   if(typeof doc==='string')return failure(doc);
+   const b=doc.header;
+   check(b.length===256&&String.fromCharCode(...b.slice(0,17))===signature&&b.slice(17,32).every(x=>!x));
+   const ver=Array.from(b.slice(32,36)).reverse().join('.'), flags=view(b).u(36);
+   if(b[35]<5)return failure('old');
+   if(flags&2)return failure('pw');
+   if(flags&4)return failure('dist');
+   const state={}, paragraphs=[];
+   for(const section of doc.sections()){
+     let bytes=await doc.stream(section);
+     if(flags&1){
+       bytes=await inflate(bytes);
+     }
+     for(const p of records(bytes,state))paragraphs.push(p);
+   }
+   check(paragraphs.length);
+   const xml='<hs:sec xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph">'+
+     paragraphs.map((p,j)=>paragraph(p,j?'':state.page)).join('')+'</hs:sec>';
+   return {ok:true,ver,xml,bytesRead};
+ }catch{return failure('broken');}
+}
+return {open};
+})();
+// ───── v9: 한 파일에 쌓인 서류 나누기·쪽 판정 (hwp·hwpx 같은 규칙) ─────
+const SPLIT=(()=>{
+const xun=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+function spans(x,tag,from=0,to=x.length){ // 같은 이름 태그의 맨 바깥 덩어리들 [{s,e}]
+  const re=new RegExp(`<${tag}\\b[^>]*?(/?)>|</${tag}>`,'g');re.lastIndex=from;
+  const out=[];let d=0,st=0,m;
+  while((m=re.exec(x))&&m.index<to){
+    if(m[0][1]==='/'){d--;if(d===0)out.push({s:st,e:m.index+m[0].length})}
+    else if(m[1]==='/'){if(d===0)out.push({s:m.index,e:m.index+m[0].length})}
+    else{if(d===0)st=m.index;d++}
+  }
+  return out;
+}
+const runsOf=p=>spans(p,'hp:run').map(r=>p.slice(r.s,r.e));
+const noTbl=r=>{if(!/<hp:tbl\b/.test(r))return r;let o='',l=0;for(const t of spans(r,'hp:tbl')){o+=r.slice(l,t.s);l=t.e}return o+r.slice(l)};
+const runText=r=>[...noTbl(r).matchAll(/<hp:t>([\s\S]*?)<\/hp:t>/g)].map(m=>xun(m[1].replace(/<[^>]+>/g,''))).join('');
+const allText=x=>[...x.matchAll(/<hp:t>([\s\S]*?)<\/hp:t>/g)].map(m=>xun(m[1].replace(/<[^>]+>/g,''))).join('');
+const paraText=p=>runsOf(p).map(runText).join('');
+
+const attr=(s,k)=>new RegExp("\\s"+k+"\\s*=\\s*(['\"])(.*?)\\1").exec(s)?.[2];
+const tag=(s,k)=>new RegExp('<hp:'+k+'\\b[^>]*>').exec(s)?.[0]||'';
+const normalize=s=>s.replace(/<hp:t\b[^>]*>/g,m=>m.endsWith('/>')?'':'<hp:t>');
+function split(xml){
+ const pr=spans(xml,'hp:secPr')[0], sec=pr?xml.slice(pr.s,pr.e):'';
+ const margin=tag(sec,'margin');
+ const body=Number(attr(tag(sec,'pagePr'),'height'))-['top','bottom','header','footer'].reduce((a,k)=>a+Number(attr(margin,k)||0),0);
+ let page=0,last=0;
+ const H=[];
+ const paras=spans(xml,'hp:p').map(({s,e},i)=>{
+   const p=normalize(xml.slice(s,e)), outside=noTbl(p);
+   const lines=[];
+   for(const m of outside.matchAll(/<hp:lineseg\b[^>]*>/g)){
+     const vp=Number(attr(m[0],'vertpos'));
+     if(!Number.isFinite(vp))continue;
+     if(!page||vp<last)page++;
+     last=vp; lines.push({vp,page});
+   }
+   const tables=[];
+   for(const run of runsOf(p))for(const t of spans(run,'hp:tbl')){
+     const x=run.slice(t.s,t.e), props=x.split(/<hp:tr\b/,1)[0], pos=tag(props,'pos');
+     const cellsText=allText(x), str=cellsText.replace(/\s/g,'');
+     const inl=attr(pos,'treatAsChar')==='1', rel=!inl&&attr(pos,'vertRelTo')==='PARA';
+     const h=Number(attr(tag(props,'sz'),'height')), off=Number(attr(pos,'vertOffset')||0);
+     const line=lines.at(inl?-1:0);
+     tables.push({i,cellsText,head:str.includes('수신')&&str.includes('제목'),
+       sign:str.includes('시행')&&/담당|전결/.test(str), stale:rel&&line?.vp>h+1000,
+       page:line&&line.page+Number(rel&&line.vp+off+h>body)});
+   }
+   if(tables.some(t=>t.head))H.push(i);
+   const gso=(outside.match(/<hp:(?:pic|rect|ellipse|arc|polygon|curve|line|connectLine|container|ole|equation|textart)\b/g)||[]).length;
+   return {s,e,tables,gso,text:paraText(p)};
+ });
+ const starts=H.map((h,k)=>{
+   if(!k)return 0;
+   while(h>H[k-1]+1){
+     const p=paras[h-1];
+     if(p.tables.length||p.gso||/^붙\s*임/.test(p.text.trim()))break;
+     h--;
+   }
+   return h;
+ });
+ if(!starts.length)starts.push(0);
+ const docs=starts.map((s,k)=>{
+   const e=starts[k+1]??paras.length, ts=paras.slice(s,e).flatMap(p=>p.tables);
+   const head=ts.find(t=>t.head), sign=head&&ts.slice(ts.indexOf(head)).find(t=>t.sign);
+   const judge=!head?'none':!sign?'nosign':head.stale||!head.page||!sign.page?'unknown':head.page===sign.page?'same':'diff';
+   return {s,e,judge,headPara:head?.i??-1,signPara:sign?.i??-1,
+     xml:starts.length===1?xml:'<hs:sec>'+xml.slice(paras[s].s,paras[e-1].e)+'</hs:sec>'};
+ });
+ return {body,docs};
+}
+return {split};
+})();
+// v9 누적 서류 읽기: 나눈 서류 1건 → v8 readNae/readPum 결과 + 형태 이상 이유 + 목록 날짜 (Claude 작성)
+const NK9=(()=>{
+const isPumX=x=>/지출예정일|지출\s*품의/.test(HX.allText(x));
+const RE_ITEM=/^(\s*)([가-하])\.\s*(.*?)\s*:\s?(.*)$/;
+// 첫 문장: v8 규칙(머리표 뒤)으로 못 찾으면 서류 처음부터(옛 서류는 머리표가 본문 뒤에 저장됨)
+function bodyFallback(x){
+  const R=HX.analyze(x),T=R.top,end=Math.min(R.items[0]??T.length,R.atts[0]??T.length);
+  for(let i=0;i<end;i++){const t=T[i].text;
+    if(!T[i].hasTbl&&t.trim()&&!/^\s*붙\s*임/.test(t)&&!RE_ITEM.test(t))return t.trim()}
+  return '';
+}
+function readDoc(x){
+  const o=isPumX(x)?HX.readPum(x):HX.readNae(x);
+  if(o.kind==='nae'&&!o.body){const b=bodyFallback(x);if(b){o.body=b;o.found.body=true}}
+  return o;
+}
+// 목록 날짜: 「가. 일자」 → 2025.12.23. / 없으면 시행 연·월 → 2023.06.(시행) / 둘 다 없으면 —
+function dateOf(o){
+  const it=(o.items||[]).find(i=>String(i.l).replace(/\s/g,'')==='일자');
+  if(it&&it.date){const [y,m,d]=it.v.split('-');return {t:`${y}.${m}.${d}.`}}
+  if(it&&it.v)return {t:it.v};
+  if(o.kind==='pum'&&o.date){const [y,m,d]=o.date.split('-');return {t:`${y}.${m}.${d}.`}}
+  if(o.sy)return {t:`${o.sy}.${String(o.sm).padStart(2,'0')}.`,sh:1};
+  return {t:'—'};
+}
+// 형태 이상 이유(확정): 제목 빔 / 첫 문장 빔 / 결재란 없음 / 머리표·결재란 다른 쪽. 판정 못 함(unknown) = 정상
+function whyOf(o,judge){
+  const w=[];
+  if(!String(o.title||'').trim())w.push('제목 빔');
+  if(o.kind==='nae'&&!String(o.body||'').trim())w.push('첫 문장 빔');
+  if(judge==='nosign')w.push('결재란 없음');
+  if(judge==='diff')w.push('머리표·결재란 다른 쪽');
+  return w;
+}
+// 파일 XML 전체 → 서류 목록 + 자동 선택(맨 아래부터 위로 처음 나오는 정상 서류, 없으면 맨 아래)
+function list(xml){
+  const sp=SPLIT.split(xml);
+  const docs=sp.docs.map((d,i)=>{const o=readDoc(d.xml);return {n:i+1,o,judge:d.judge,why:whyOf(o,d.judge),date:dateOf(o)}});
+  let pick=docs.length-1;
+  while(pick>0&&docs[pick].why.length)pick--;
+  if(docs[pick].why.length)pick=docs.length-1;
+  return {docs,pick};
+}
+return {readDoc,dateOf,whyOf,list,bodyFallback};
 })();
 
 
@@ -1792,8 +2150,69 @@ $('#mOk').onclick=async()=>{
 };
 
 // ───── 올리기: 쓰시던 내결·품의서(hwpx)에서 글자만 가져옴 ─────
-let UPDATA=null;
-function resetUpload(){UPDATA=null;$('#upState').textContent='아직 올린 파일이 없습니다.';$('#found').innerHTML='';$('#upBar').style.display='none';$('#upGrp').style.display='none';}
+let UPDATA=null, UP=null;   // UP = {docs, pick(자동), sel(고른 것)} 0부터 센 번호
+const UPERR={pw:['암호가 걸린 문서입니다.','한글에서 열어 암호를 푼 뒤 다시 저장해서 올려 주세요.'],
+  dist:['배포용 문서라 글자를 읽을 수 없습니다.','배포용으로 만들기 전의 원본 파일을 올려 주세요.'],
+  old:['한글 97 이전의 오래된 파일입니다.','한글에서 열어 「다른 이름으로 저장」(hwp 또는 hwpx)한 뒤 올려 주세요.'],
+  broken:['파일이 망가졌거나 한글 문서가 아닙니다.','한글에서 열리는지 확인하고, 다시 저장해서 올려 주세요.'],
+  ext:['hwp·hwpx 파일만 올릴 수 있어요.','한글 파일(.hwp 또는 .hwpx)을 골라 주세요.'],
+  form:['내결·품의서 모양을 찾지 못했습니다.','제목 칸과 「가.」 항목이 있는 서류를 올려 주세요.']};
+function resetUpload(){UPDATA=null;UP=null;$('#upState').style.display='';$('#upState').innerHTML='아직 올린 파일이 없습니다.<br>왼쪽에 쓰시던 내결·품의서 파일(hwp·hwpx)을 올려 주세요. 여러 건이 쌓인 파일이면 맨 아래(최신) 서류를 골라 둡니다.';
+  $('#upPick').style.display='none';$('#upBar').style.display='none';$('#upCount').style.display='none';}
+const mbOf=n=>n>=1048576?(n/1048576).toFixed(n>=10485760?0:1)+'MB':Math.max(1,Math.round(n/1024))+'KB';
+function upFail(code){resetUpload();const [a,b]=UPERR[code]||UPERR.broken;$('#upState').innerHTML=`<b class="bad">${esc(a)}</b><br>${esc(b)}`;}
+async function takeFile(f){
+  if(!f)return;
+  show('upload',1); resetUpload();
+  $('#upFile').style.display='';$('#upFile').innerHTML=`<b>${esc(f.name)}</b><small>${mbOf(f.size)}</small>`;
+  if(!/\.hwpx?$/i.test(f.name))return upFail('ext');
+  $('#upState').innerHTML=`<b>${mbOf(f.size)} · 글자만 읽는 중…</b>${f.size>104857600?'<br>그림이 많은 큰 파일입니다. 그림은 읽지 않으니 잠깐이면 됩니다.':''}<div class="upprog"><i></i></div>`;
+  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
+  let xml;
+  try{
+    const h=new Uint8Array(await f.slice(0,4).arrayBuffer());
+    if(h[0]===0x50&&h[1]===0x4B){xml=await HX.getText(HX.readZip(new Uint8Array(await f.arrayBuffer())),'Contents/section0.xml');}
+    else{const r=await HWPR.open(f);if(!r.ok)return upFail(r.code);xml=r.xml;}
+  }catch(e){console.error(e);return upFail('broken')}
+  let L;try{L=NK9.list(xml)}catch(e){console.error(e);return upFail('broken')}
+  if(!L.docs.some(d=>d.o.found.title||d.o.found.items||d.o.found.rows))return upFail('form');
+  UP={...L,sel:L.pick,svg:{}}; drawUp(true);
+}
+const dateH=d=>d.date.sh?`${esc(d.date.t)} <small>(시행)</small>`:esc(d.date.t);
+const whyH=d=>d.why.length?'형태 이상: '+esc(d.why.join(' · ')):'';
+function drawUp(first){
+  const {docs,pick,sel}=UP,n=docs.length,bad=docs.filter(d=>d.why.length).length;
+  $('#upState').style.display='none';$('#upPick').style.display='flex';$('#upBar').style.display='flex';
+  $('#upCount').style.display='';$('#upCount').innerHTML=`서류<big>${n}</big>건 찾음<div><span>정상 ${n-bad}건</span>${bad?`<span class="warn">형태 이상 ${bad}건</span>`:''}</div>`;
+  const end=sel>=n-3?n:Math.max(3,sel+1),vis=docs.slice(Math.max(0,end-3),end);
+  $('#deckNote').textContent=n===1?'서류 1건':(end===n?'마지막 '+vis.length+'건':`${vis[0].n}번 ~ ${end}번`)+'　·　오른쪽이 최신 →';
+  $('#deck').innerHTML=vis.map(d=>{const i=d.n-1,on=i===sel;return `<button class="tile${d.why.length?' bad':''}${on?' chosen':''}" data-i="${i}"><span class="th">${d.n}번　${dateH(d)}${on?` <b>${i===pick?'자동 선택':'선택'}</b>`:''}</span><span class="tp" data-i="${i}"></span><span class="tn" title="${esc(d.o.title)}">${esc(d.o.title||'(제목 없음)')}</span><span class="tr">${whyH(d)}</span></button>`}).join('');
+  vis.forEach(paintTile);
+  $('#listH').style.display=$('#upList').style.display=n>1?'':'none';
+  $('#upRows').innerHTML=docs.map((d,i)=>`<tr data-i="${i}" class="${i===sel?'sel':''}${d.why.length?' bad':''}"><td>${d.n}</td><td title="${esc(d.o.title)}">${esc(d.o.title||'(제목 없음)')}</td><td>${dateH(d)}</td><td class="${d.why.length?'st-bad':i===pick?'st-auto':''}" title="${whyH(d)}">${d.why.length?whyH(d):i===pick?'자동 선택':'정상'}</td></tr>`).join('');
+  const Lst=$('#upList'); if(first){const z=()=>{Lst.scrollTop=Lst.scrollHeight};z();requestAnimationFrame(z);setTimeout(z,200);} else{const row=$('#upRows').children[sel];if(row){const rr=row.getBoundingClientRect(),lr=Lst.getBoundingClientRect(),th=Lst.querySelector('thead').offsetHeight;if(rr.top<lr.top+th)Lst.scrollTop-=lr.top+th-rr.top;else if(rr.bottom>lr.bottom)Lst.scrollTop+=rr.bottom-lr.bottom;}}
+  const d=docs[sel],r=d.o; UPDATA=r;
+  $('#upSel').textContent=`${d.n}번 선택`+(d.why.length?' · 형태 이상':'');
+  const skip=docs.slice(pick+1).map(x=>x.n);
+  $('#upWhy').textContent=skip.length?`맨 아래 ${skip.length>1?skip[0]+'~'+skip.at(-1):skip[0]}번이 형태 이상이라 ${pick+1}번을 골랐어요`:'';
+  {const ym=ymOf(r.sy,r.sm),t=String(r.title||'').trim()||'(제목 없음)',p=plan({kind:r.kind,title:t,ym});
+   $('#upGrp').innerHTML=`${KNAME[r.kind]} → <b style="color:var(--text);font-size:inherit">「${esc(planName(p))}」</b> 묶음에 들어갑니다`+(replacing(r.kind,t,ym)?` <small>(같은 제목 ${ymLab({ym})} 서류를 이번 것으로 바꿈)</small>`:'');}
+}
+// 작은 종이 = 그 서류 글자를 확정 양식에 넣어 기존 미리보기 엔진(HV)으로 그림
+function paintTile(d){
+  const i=d.n-1,U=UP,put=()=>{const el=document.querySelector(`#deck .tp[data-i="${i}"]`);if(el&&UP===U)el.innerHTML=U.svg[i]};
+  if(U.svg[i])return put();
+  const el=document.querySelector(`#deck .tp[data-i="${i}"]`); if(el)el.textContent='그리는 중…';
+  TPready.then(()=>{if(UP!==U)return;
+    try{const k=d.o.kind,t=TP[k],X=Object.assign(k==='nae'?naeBase():pumBase(),upToData(d.o));
+      if(k==='pum'&&!Array.isArray(X.acct))X.acct=['','','',X.acct||''];
+      X.sy=now.getFullYear();X.sm=now.getMonth()+1;
+      let svg='';for(let q=0;q<=t.sqm;q++){const v=HV.render(HX.finish(k==='nae'?HX.fillNae(t.sec,{...X,squeeze:q}):HX.fillPum(t.sec,{...X,squeeze:q})),t.H,t.imgs);svg=v.svgs[0];if(v.svgs.length<=1)break}
+      U.svg[i]=svg;
+    }catch(e){console.error(e);U.svg[i]='미리보기를 그리지 못했습니다'}
+    put();});
+}
+$('#upPick').onclick=e=>{const t=e.target.closest('[data-i]');if(!t||!UP)return;UP.sel=+t.dataset.i;drawUp(false)};
 const FOUNDL={nae:[['title','제목'],['body','첫 문장'],['items','항목'],['subs','금액 줄'],['atts','붙임'],['who','담당자'],['sdate','시행 날짜']],
   pum:[['title','제목'],['date','지출예정일'],['rows','금액표'],['acct','지출과목'],['pay','지급방법'],['atts','붙임'],['who','담당자'],['sdate','시행 날짜']]};
 function foundVal(r,k){
@@ -1807,28 +2226,6 @@ function foundVal(r,k){
     case 'sdate':return r.sy?`${r.sy}. ${r.sm}.`:'';
     default:return r[k]||'(빈칸)';
   }
-}
-async function takeFile(f){
-  if(!f)return;
-  show('upload',1);
-  if(!/\.hwpx$/i.test(f.name)){resetUpload();$('#upState').innerHTML=`<b class="bad">hwpx 파일만 올릴 수 있어요.</b> hwp 파일이면 왼쪽 안내대로 한글에서 hwpx로 저장해 주세요.`;return}
-  try{
-    const r=await HX.read(new Uint8Array(await f.arrayBuffer()));
-    if(!r.found.title&&!(r.found.items||r.found.rows)){resetUpload();$('#upState').innerHTML=`<b class="bad">내결·품의서 모양을 찾지 못했습니다.</b> 제목 칸과 「가.」 항목이 있는 서류를 올려 주세요.`;return}
-    UPDATA=r;
-    // 항목·금액 줄은 없는 서류도 있음(보고 내결 등) → 못 찾음이 아니라 「없음」
-    const opt=k=>r.kind==='nae'&&(k==='items'||k==='subs'&&!r.badSubs);
-    const L=FOUNDL[r.kind], got=L.filter(([k])=>r.found[k]), miss=L.filter(([k])=>!r.found[k]&&!opt(k));
-    $('#upState').innerHTML=`<b style="color:var(--text)">${esc(f.name)}</b> → <b style="color:${r.kind==='nae'?'var(--nae)':'var(--pum)'}">${KNAME[r.kind]}</b><br>`+
-      (r.same?`확정 양식과 같은 모양입니다. <b style="color:var(--text)">모든 칸</b>을 가져왔습니다.`
-        :`모양이 다른 서류입니다. <b style="color:var(--text)">찾은 칸 ${got.length}가지만</b> 가져왔습니다${miss.length?` (못 찾음: ${miss.map(x=>x[1]).join(', ')})`:''}.`)+
-      `<br><span style="color:var(--dim)">글자만 가져옵니다. 모양·로고는 언제나 확정 양식으로 저장됩니다.</span>`;
-    $('#found').innerHTML=L.map(([k,n])=>!r.found[k]&&opt(k)?`<li class="none"><b>– ${n}</b><span>없음 (이 서류에는 없는 칸)</span></li>`:`<li class="${r.found[k]?'':'no'}"><b>${r.found[k]?'✓':'✗'} ${n}</b><span title="${esc(r.found[k]?foundVal(r,k):'')}">${r.found[k]?esc(foundVal(r,k)):k==='subs'&&r.badSubs?'금액만 있는 줄이 아니라 가져오지 않음: '+esc(r.badSubs.join(' / ')):'못 찾음 — 쓸 때 직접 넣어 주세요'}</span></li>`).join('');
-    {const ym=ymOf(r.sy,r.sm),t=String(r.title||'').trim()||'(제목 없음)',p=plan({kind:r.kind,title:t,ym});
-     $('#upGrp').innerHTML=`→ <b>「${esc(planName(p))}」</b> 묶음에 들어갑니다`+(replacing(r.kind,t,ym)?` <small>(같은 제목 ${ymLab({ym})} 서류를 이번 것으로 바꿈)</small>`:'');}
-    $('#upGrp').style.display=''; $('#upBar').style.display='flex';
-    $('#upWrite').textContent=`이 ${KNAME[r.kind]}로 시작`;
-  }catch(e){console.error(e);resetUpload();$('#upState').innerHTML=`<b class="bad">파일을 읽지 못했습니다.</b> ${esc(e.message)}`}
 }
 function upToData(r){const d=clone(r);['kind','same','found','sy','sm'].forEach(k=>delete d[k]);if(r.kind==='nae')d.money=false;return d}
 function keepUp(){
@@ -1848,7 +2245,7 @@ dropZone($('#drop'),$('#fileIn')); dropZone($('#drop0'),$('#fileIn0'));
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 show('home',1);
-if(location.hash==='#upload')show('upload',1);
+if(location.hash==='#upload'){resetUpload();show('upload',1)}
 // ───── 연차 계산(LV): 날짜 'YYYY-MM-DD', 시간대 영향 없게 UTC로만 계산 ─────
 var LV=(()=>{
 const P=s=>{const [y,m,d]=String(s).split('-').map(Number);return Date.UTC(y,m-1,d)};
